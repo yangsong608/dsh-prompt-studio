@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Prompt Studio",
+    "description": "Observe system and user prompts; rewrite a draft from your own history and expected outcome, then send it to the session.",
+    "detail": "docs/DETAIL.md"
+  }
+}

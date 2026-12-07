@@ -1,0 +1,37 @@
+{
+  "name": "dsh-prompt-studio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "提示词工作台：观测系统/用户/子代理提示词，按历史与预期重写草稿，确认后提交会话",
+  "main": "lib/index.js",
+  "exports": {
+    ".": { "default": "./lib/index.js" },
+    "./client": { "default": "./lib/client.js" },
+    "./locale/*.json": "./locale/*.json"
+  },
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": { "platform": "web" }
+  },
+  "files": [
+    "lib/*.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "README.md"
+  ],
+  "scripts": {
+    "bundle": "pnpm run bundle:host && pnpm run bundle:client",
+    "bundle:host": "tsdown -c src/host/tsdown.config.ts",
+    "bundle:client": "tsdown -c src/client/tsdown.config.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "verify": "node scripts/verify-bundle.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.3",
+    "@types/react": "~18.3.31",
+    "tsdown": "^0.22.14",
+    "typescript": "^6.0.3"
+  }
+}
